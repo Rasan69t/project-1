@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="./output.css">
+</head>
+<body>
+
+<section class="relative flex justify-between items-center w-full h-screen">
+
+    <!-- Image de fond -->
+    <div class="absolute inset-0 bg-cover bg-center"
+         style="background-image: url('123.jpg');">
+    </div>
+
+    <!-- Overlay sombre -->
+    <div class="absolute inset-0 bg-black/50"></div>
+
+    <!-- Contenu principal -->
+    <div class="relative w-full flex justify-center items-center">
+
+        <form class="w-[430px] bg-blue-200 p-8 rounded-2xl shadow-2xl space-y-6">
+    
+            <h2 class="text-2xl font-bold text-blue-600 text-center">
+                CONNEXION
+            </h2>
+
+            <div>
+                <label class="block text-gray-700 mb-2">Nom Prenom</label>
+                <input 
+                    type="text"
+                    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="Entrer votre nom et prenom">
+            </div> 
+
+            <div>
+                <label class="block text-gray-700 mb-2">Matricule</label>
+                <input 
+                    type="text"
+                    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="Entrer votre matricule">
+            </div>
+
+            <button 
+                id="mon-bouton"
+                type="submit"
+                class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                Se connecter
+                
+            </button>
+
+            <div>
+                <label class="block text-gray-700 mb-2 font-semibold">
+                    Se connecter en tant que :
+                </label>
+
+                <div class="flex gap-6">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="role" value="etudiant" class="text-blue-600 focus:ring-blue-500" checked>
+                        <span>Étudiant</span>
+                    </label>
+
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="role" value="admin" class="text-blue-600 focus:ring-blue-500">
+                        <span>Administrateur</span>
+                    </label>
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+    <script src="file_js.js"></script>
+
+</body>
+
+</html>

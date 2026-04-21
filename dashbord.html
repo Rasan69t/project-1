@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashbord</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./output.css">
+    <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                const nom = localStorage.getItem("nomUtilisateur");
+
+                if (nom) {
+                    document.getElementById("welcome").textContent = "Bienvenue " + nom;
+                } else {
+                    document.getElementById("welcome").textContent = "Bienvenue";
+                }
+            });
+    </script>
+</head>
+<body>
+    <nav class="bg-white text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+            
+            <div class="flex items-center">
+                <img src="ime.png" 
+                    alt="Logo Ecole" 
+                    class="h-12 w-auto object-contain">
+            </div>
+
+            
+            <div class="text-lg font-medium text-black">
+               <span id="welcome"></span>
+            </div>
+
+            
+            <div>
+                <a href="#" 
+                class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg transition font-semibold">
+                Déconnexion
+                </a>
+            </div>
+
+        </div>
+    </nav>
+    <section class="bg-gray-100 min-h-screen p-8">
+        <h1 class=" flex w-full h-0.5 justify-center items-center "  >
+            TABLEAU DE BORD ETUDIANT
+        </h1>
+
+        <div class="max-w-4xl mx-auto mt-8">
+
+            <div class="bg-white shadow-md rounded-xl p-6">
+
+                <!-- Titre -->
+                <h2 class="text-lg font-semibold mb-4 flex items-center gap-2"> 
+                    🔎 Filtrer par filière
+                </h2>
+
+                <!-- Formulaire -->
+                <form class="flex flex-col md:flex-row items-center gap-4">
+
+                    <div class="w-full md:w-1/2">
+                        <label class="block text-gray-600 mb-2 font-medium">
+                            Filière
+                        </label>
+
+                        <select 
+                            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            
+                            <option>Genie Logiciel</option>
+                            <option>Marketing</option>
+                            <option>Ingenieur</option>
+                            <option> SWE</option>
+
+                        </select>
+                    </div>
+
+                    <div class="mt-6 md:mt-8">
+                        <button 
+                            type="submit"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition">
+                            Filtrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+        <div class="max-w-6xl mx-auto mt-10">
+
+            <!-- Carte -->
+            <div class="bg-white shadow-md rounded-xl overflow-hidden">
+
+                <!-- Titre -->
+                <div class="px-6 py-4 border-b">
+                    <h2 class="text-lg font-semibold">
+                        📂 Liste des Épreuves
+                    </h2>
+                </div>
+
+                <!-- Tableau -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+
+                        <!-- Header -->
+                        <thead class="bg-gray-100 text-gray-700 uppercase text-sm">
+                            <tr>
+                                <th class="px-6 py-3">Titre</th>
+                                <th class="px-6 py-3">Matière</th>
+                                <th class="px-6 py-3">Année</th>
+                                <th class="px-6 py-3 text-center">Télécharger</th>
+                            </tr>
+                        </thead>
+
+                        <!-- Body -->
+                        <tbody class="text-gray-600">
+
+                            <tr class="border-t hover:bg-gray-50 transition">
+                                <td class="px-6 py-4 font-medium">CC Réseau</td>
+                                <td class="px-6 py-4">Réseau</td>
+                                <td class="px-6 py-4">2023</td>
+                                <td class="px-6 py-4 text-center">
+                                    <a href="#" 
+                                    class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm">
+                                        PDF
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr class="border-t hover:bg-gray-50 transition">
+                                <td class="px-6 py-4 font-medium">Examen Algo</td>
+                                <td class="px-6 py-4">Algorithme</td>
+                                <td class="px-6 py-4">2022</td>
+                                <td class="px-6 py-4 text-center">
+                                    <a href="#" 
+                                    class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm">
+                                        PDF
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr class="border-t hover:bg-gray-50 transition">
+                                <td class="px-6 py-4 font-medium">CC BD</td>
+                                <td class="px-6 py-4">Base de Données</td>
+                                <td class="px-6 py-4">2024</td>
+                                <td class="px-6 py-4 text-center">
+                                    <a href="#" 
+                                    class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm">
+                                        PDF
+                                    </a>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+
+
+</body>
